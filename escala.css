@@ -1,0 +1,17 @@
+/* Escala del sitio: --u equivale a 1 px del diseño de Figma (1512 px de ancho).
+   Se achica o agranda según el ancho y el alto de la ventana. */
+:root {
+  --u: clamp(0.72px, min(100vw / 1512, 100vh / 860), 1.25px);
+  --texto: max(17px, 20 * var(--u));   /* el texto nunca baja de 17 px */
+}
+
+/* Los íconos siguen la misma escala */
+.icono svg, .icono-pagina svg { height: auto; }
+.icono .ico-sobre-mi, .icono-pagina .ico-sobre-mi { width: calc(67 * var(--u)); }
+.icono .ico-proyectos, .icono-pagina .ico-proyectos { width: calc(64 * var(--u)); }
+.icono .ico-contacto, .icono-pagina .ico-contacto { width: calc(63 * var(--u)); }
+
+/* En celular se usan las medidas del diseño mobile, sin escalar */
+@media (max-width: 760px) {
+  :root { --u: 1px; --texto: 20px; }
+}
